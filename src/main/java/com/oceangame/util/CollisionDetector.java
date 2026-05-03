@@ -38,10 +38,15 @@ public class CollisionDetector {
             return CollisionResult.HIT_SHARK;
         }
 
-        if (player.canEat(other)) {
+        int playerLevel = player.getSizeLevel();
+        int otherLevel = other.getSizeLevel();
+
+        if (otherLevel < playerLevel) {
             return CollisionResult.EAT;
-        } else {
+        } else if (otherLevel > playerLevel) {
             return CollisionResult.BE_EATEN;
+        } else {
+            return CollisionResult.NONE;
         }
     }
 
@@ -107,10 +112,15 @@ public class CollisionDetector {
             return CollisionResult.HIT_SHARK;
         }
 
-        if (player.canEat(other)) {
+        int playerLevel = player.getSizeLevel();
+        int otherLevel = other.getSizeLevel();
+
+        if (otherLevel < playerLevel) {
             return CollisionResult.EAT;
-        } else {
+        } else if (otherLevel > playerLevel) {
             return CollisionResult.BE_EATEN;
+        } else {
+            return CollisionResult.NONE;
         }
     }
 

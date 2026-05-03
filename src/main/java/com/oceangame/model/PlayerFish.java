@@ -7,7 +7,7 @@ import java.awt.geom.Ellipse2D;
 
 public class PlayerFish extends BaseFish {
     private static final double BASE_SIZE = 30.0;
-    private static final double BASE_SPEED = 3.0;
+    private static final double BASE_SPEED = 5.0;
     private static final int MAX_SIZE_LEVEL = 10;
     private static final int FISH_TO_EAT_PER_LEVEL = 3;
 
@@ -150,9 +150,9 @@ public class PlayerFish extends BaseFish {
     private void grow() {
         sizeLevel++;
         updateSize();
-        speed = BASE_SPEED - (sizeLevel - 1) * 0.15;
-        if (speed < 1.5) {
-            speed = 1.5;
+        speed = BASE_SPEED - (sizeLevel - 1) * 0.25;
+        if (speed < 3.5) {
+            speed = 3.5;
         }
 
         switch (sizeLevel) {
